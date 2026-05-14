@@ -194,7 +194,7 @@ export default function SignInScreen() {
             </View>
 
             <Text className="mt-8 text-center text-sm text-gray-50">
-              UP Manila — Disaster Risk Reduction &{'\n'}Management in Health
+              UP Manila — Disaster Risk Reduction &{'\n'}Management in Health Program
             </Text>
             <Text className="mt-8 text-center text-xs text-gray-300">Version {version}</Text>
           </View>

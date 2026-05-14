@@ -48,6 +48,12 @@
         "projectId": "96d82ed5-3fc6-4717-be73-03e6e9243e2c"
       }
     },
-    "owner": "upri-programmers"
+    "owner": "upri-programmers",
+    "runtimeVersion": {
+      "policy": "appVersion"
+    },
+    "updates": {
+      "url": "https://u.expo.dev/96d82ed5-3fc6-4717-be73-03e6e9243e2c"
+    }
   }
 }
