@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "irs-mobile",
+    "name": "IRS",
     "slug": "irs-mobile",
     "version": "1.0.0",
     "orientation": "portrait",
@@ -8,16 +8,22 @@
     "scheme": "irsmobile",
     "userInterfaceStyle": "automatic",
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "infoPlist": {
+        "NSLocationWhenInUseUsageDescription": "This app needs your location to report your coordinates during an emergency."
+      }
     },
     "android": {
       "adaptiveIcon": {
         "backgroundColor": "#fff5f5",
-        "foregroundImage": "./assets/images/adaptive-icon.png",
-        "backgroundImage": "./assets/images/adaptive-icon.png"
+        "foregroundImage": "./assets/images/adaptive-icon.png"
       },
       "predictiveBackGestureEnabled": false,
-      "package": "com.bruhhhyannnn.irsmobile"
+      "package": "com.bruhhhyannnn.irsmobile",
+      "permissions": [
+        "android.permission.ACCESS_FINE_LOCATION",
+        "android.permission.ACCESS_COARSE_LOCATION"
+      ]
     },
     "web": {
       "output": "static"
@@ -37,7 +43,10 @@
         }
       ],
       "expo-secure-store",
-      "expo-web-browser"
+      "expo-web-browser",
+      "expo-location",
+      "expo-font",
+      "expo-image"
     ],
     "experiments": {
       "typedRoutes": true,
