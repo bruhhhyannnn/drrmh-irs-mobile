@@ -9,7 +9,11 @@
     "web": "expo start --web",
     "typecheck": "tsc --noEmit",
     "lint": "eslint . --ext .ts,.tsx && prettier --write .",
-    "prebuild": "npm run typecheck && npm run lint"
+    "prebuild": "npm run typecheck && npm run lint",
+    "prepare": "husky"
+  },
+  "lint-staged": {
+    "*.{ts,tsx,js,jsx}": "prettier --write"
   },
   "dependencies": {
     "@expo/vector-icons": "^15.0.3",
@@ -63,6 +67,8 @@
     "@types/react": "~19.2.10",
     "eslint": "^9.25.0",
     "eslint-config-expo": "~55.0.1",
+    "husky": "^9.1.7",
+    "lint-staged": "^16.4.0",
     "typescript": "~5.9.2"
   },
   "private": true
