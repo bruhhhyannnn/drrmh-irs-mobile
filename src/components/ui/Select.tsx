@@ -1,3 +1,4 @@
+import { useThemeStore } from '@/store';
 import { Check, ChevronDown } from 'lucide-react-native';
 import { useState } from 'react';
 import {
@@ -45,9 +46,10 @@ export function Select({
   const isDark = useColorScheme() === 'dark';
   const normalized = normalizeOptions(options);
   const selected = normalized.find((o) => o.value === value);
+  const { getResolvedTheme } = useThemeStore();
 
   return (
-    <View className={`gap-1.5 ${className}`}>
+    <View className={`gap-1 ${className}`}>
       {label && (
         <Text className="text-sm font-medium text-gray-700 dark:text-gray-300">{label}</Text>
       )}
@@ -55,11 +57,11 @@ export function Select({
       <TouchableOpacity
         activeOpacity={0.7}
         onPress={() => !disabled && setOpen(true)}
-        className={`flex-row items-center justify-between rounded-xl border px-4 py-3 ${
+        className={`flex-row items-center justify-between rounded-lg border-2 px-4 py-3 ${
           error
-            ? 'border-red-500 bg-red-50 dark:bg-red-950'
+            ? 'border-red-400 bg-red-50 dark:bg-red-950'
             : 'border-gray-300 bg-white shadow-md dark:border-gray-700 dark:bg-gray-900'
-        } ${disabled ? 'opacity-60 shadow-none' : ''}`}
+        } ${disabled ? 'opacity-40 shadow-none' : ''}`}
       >
         <Text
           className={`text-base ${selected ? 'text-gray-900 dark:text-white' : 'text-gray-400 dark:text-gray-500'}`}
@@ -94,11 +96,17 @@ export function Select({
                 className="flex-row items-center justify-between rounded-xl border border-gray-200 bg-white px-4 py-4 shadow-md dark:border-gray-600 dark:bg-gray-700"
               >
                 <Text
-                  className={`text-base ${item.value === value ? 'font-semibold text-brand-600' : 'text-brand-800 dark:text-gray-300'}`}
+                  className={`text-base ${item.value === value ? 'font-semibold dark:text-white' : 'text-brand-800 dark:text-gray-300'}`}
                 >
                   {item.label}
                 </Text>
-                {item.value === value && <Check size={18} color="#7f1616" />}
+                {item.value === value && (
+                  <Check
+                    size={18}
+                    strokeWidth={3}
+                    color={getResolvedTheme() === 'dark' ? '#FFF' : '#101828'}
+                  />
+                )}
               </TouchableOpacity>
             )}
           />
@@ -106,7 +114,7 @@ export function Select({
             <TouchableOpacity
               activeOpacity={0.7}
               onPress={() => setOpen(false)}
-              className="items-center rounded-xl bg-gray-200 py-3 dark:bg-gray-700/50"
+              className="items-center rounded-xl bg-gray-100 py-3 dark:bg-gray-700/50"
             >
               <Text className="font-medium text-gray-600 dark:text-gray-400">Cancel</Text>
             </TouchableOpacity>

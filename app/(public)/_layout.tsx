@@ -5,8 +5,6 @@ export default function PublicLayout() {
     <Stack
       screenOptions={{
         headerShown: false,
-        animation: 'fade',
-        animationDuration: 250,
       }}
     />
   );

@@ -1,6 +1,6 @@
-import { ReportFormFields } from '@/components/reports';
+import { ReportForm } from '@/components/reports';
 import { Button, Select } from '@/components/ui';
-import { useClusters, useCreateReport, useLocations, useOngoingEvents, useUnits } from '@/hooks';
+import { useClusters, useCreateReport, useOngoingEvents, useUnits } from '@/hooks';
 import { reportSchema, type ReportFormData } from '@/lib';
 import { useOfflineStore } from '@/store';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -21,11 +21,9 @@ export default function CreateReportScreen() {
 
   const [selectedClusterId, setSelectedClusterId] = useState('');
   const [selectedUnitId, setSelectedUnitId] = useState('');
-  const [selectedLocationId, setSelectedLocationId] = useState('');
   const [submitting, setSubmitting] = useState(false);
 
   const { data: units = [] } = useUnits(selectedClusterId || undefined);
-  const { data: locations = [] } = useLocations(selectedClusterId || undefined);
 
   const {
     control,
@@ -36,28 +34,6 @@ export default function CreateReportScreen() {
     formState: { errors },
   } = useForm<ReportFormData>({
     resolver: zodResolver(reportSchema),
-    defaultValues: {
-      event_id: params.event_id ?? '',
-      cluster_id: '',
-      faculty_members: 0,
-      admin_members: 0,
-      reps_members: 0,
-      ra_members: 0,
-      students: 0,
-      philcare_staff: 0,
-      security_personnel: 0,
-      construction_workers: 0,
-      tenants: 0,
-      health_workers: 0,
-      non_academic_staff: 0,
-      guests: 0,
-      missing_count: 0,
-      casualties_count: 0,
-      damage_condition_id: undefined,
-      casualties: [],
-      missing_persons: [],
-      reporter_type: 'authenticated',
-    },
   });
 
   useEffect(() => {
@@ -70,7 +46,6 @@ export default function CreateReportScreen() {
   const eventOptions = (events ?? []).map((e) => ({ label: e.name, value: e.id }));
   const clusterOptions = clusters.map((c) => ({ label: c.name, value: c.id }));
   const unitOptions = units.map((u) => ({ label: u.name, value: u.id }));
-  const locationOptions = locations.map((l) => ({ label: l.name, value: l.id }));
 
   const onSubmit = async (data: ReportFormData) => {
     setSubmitting(true);
@@ -91,7 +66,6 @@ export default function CreateReportScreen() {
       reset();
       setSelectedClusterId('');
       setSelectedUnitId('');
-      setSelectedLocationId('');
       Alert.alert('Success', 'Report submitted successfully.', [
         { text: 'OK', onPress: () => router.push('/(app)/(my-reports)') },
       ]);
@@ -105,20 +79,13 @@ export default function CreateReportScreen() {
   const handleClusterChange = (clusterId: string) => {
     setSelectedClusterId(clusterId);
     setSelectedUnitId('');
-    setSelectedLocationId('');
     setValue('cluster_id', clusterId);
     setValue('unit_id', undefined);
-    setValue('location_id', undefined);
   };
 
   const handleUnitChange = (unitId: string) => {
     setSelectedUnitId(unitId);
     setValue('unit_id', unitId);
-  };
-
-  const handleLocationChange = (locationId: string) => {
-    setSelectedLocationId(locationId);
-    setValue('location_id', locationId);
   };
 
   return (
@@ -165,17 +132,7 @@ export default function CreateReportScreen() {
               disabled={!selectedClusterId}
             />
 
-            {/* Location */}
-            <Select
-              label="Location"
-              placeholder={selectedClusterId ? 'Select location' : 'Select cluster first'}
-              options={locationOptions}
-              value={selectedLocationId || undefined}
-              onChange={handleLocationChange}
-              disabled={!selectedClusterId}
-            />
-
-            <ReportFormFields control={control} errors={errors} />
+            <ReportForm control={control} errors={errors} />
 
             <Button
               onPress={handleSubmit(onSubmit)}

@@ -1,1 +1,1 @@
-export * from './report-form-fields';
+export * from './report-form';

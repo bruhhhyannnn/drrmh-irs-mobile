@@ -121,19 +121,19 @@ function ReportCard({ report }: { report: Report }) {
         </View>
       </View>
 
-      {(report.casualties_count > 0 || report.missing_count > 0) && (
+      {(report.casualties.length > 0 || report.missing_persons.length > 0) && (
         <View className="mt-3 flex-row gap-3 border-t border-gray-100 pt-3 dark:border-gray-800">
-          {report.casualties_count > 0 && (
+          {report.casualties.length > 0 && (
             <View className="rounded-lg bg-red-50 px-3 py-1 dark:bg-red-950">
               <Text className="text-xs font-medium text-red-700 dark:text-red-400">
-                {report.casualties_count} casualties
+                {report.casualties.length} casualties
               </Text>
             </View>
           )}
-          {report.missing_count > 0 && (
+          {report.missing_persons.length > 0 && (
             <View className="rounded-lg bg-amber-50 px-3 py-1 dark:bg-amber-950">
               <Text className="text-xs font-medium text-amber-700 dark:text-amber-400">
-                {report.missing_count} missing
+                {report.missing_persons.length} missing
               </Text>
             </View>
           )}

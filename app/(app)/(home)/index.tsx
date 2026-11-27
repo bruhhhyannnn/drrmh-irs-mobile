@@ -2,7 +2,14 @@ import { useAllEvents, type AppEvent } from '@/hooks';
 import { useAuthStore, useOfflineStore } from '@/store';
 import { format } from 'date-fns';
 import { useRouter } from 'expo-router';
-import { AlertCircle, Calendar, ChevronRight, MapPin } from 'lucide-react-native';
+import {
+  AlertCircle,
+  ArrowRight,
+  Calendar,
+  ChevronRight,
+  FileText,
+  MapPin,
+} from 'lucide-react-native';
 import {
   ActivityIndicator,
   ScrollView,
@@ -17,6 +24,7 @@ export default function HomeScreen() {
   const { user } = useAuthStore();
   const { queue } = useOfflineStore();
   const { data: events, isPending, isFetching, error, refetch } = useAllEvents();
+  const router = useRouter();
 
   return (
     <SafeAreaView className="flex-1 bg-gray-50 dark:bg-gray-950">
@@ -39,10 +47,79 @@ export default function HomeScreen() {
           </View>
         )}
 
+        {/* Report Card */}
+        <View className="px-4 py-5">
+          <TouchableOpacity
+            activeOpacity={0.85}
+            onPress={() => router.push('/(app)/report')}
+            className="overflow-hidden rounded-3xl bg-brand-600"
+          >
+            {/* Background decoration */}
+            <View
+              className="absolute -right-8 -top-8 h-40 w-40 rounded-full"
+              style={{ backgroundColor: 'rgba(255,255,255,0.06)' }}
+            />
+            <View
+              className="absolute -bottom-10 -right-4 h-52 w-52 rounded-full"
+              style={{ backgroundColor: 'rgba(255,255,255,0.04)' }}
+            />
+
+            <View className="px-6 py-6">
+              {/* Top row */}
+              <View className="mb-4 flex-row items-center justify-between">
+                <View
+                  className="flex-row items-center gap-2 rounded-full px-3 py-1.5"
+                  style={{ backgroundColor: 'rgba(255,255,255,0.15)' }}
+                >
+                  <View className="h-2 w-2 rounded-full bg-green-400" />
+                  <Text className="text-xs font-semibold text-white">Ready to submit</Text>
+                </View>
+                <View
+                  className="h-9 w-9 items-center justify-center rounded-full"
+                  style={{ backgroundColor: 'rgba(255,255,255,0.15)' }}
+                >
+                  <ArrowRight size={18} color="white" />
+                </View>
+              </View>
+
+              {/* Main content */}
+              <Text className="mb-1 text-2xl font-bold text-white">Submit a Report</Text>
+              <Text className="text-sm leading-relaxed" style={{ color: 'rgba(255,255,255,0.65)' }}>
+                Document headcounts, casualties, and damage for the current event.
+              </Text>
+
+              {/* Divider */}
+              <View className="my-4 h-px" style={{ backgroundColor: 'rgba(255,255,255,0.12)' }} />
+
+              {/* Footer stats */}
+              <View className="flex-row gap-5">
+                <View className="flex-row items-center gap-1.5">
+                  <FileText size={13} color="rgba(255,255,255,0.55)" />
+                  <Text className="text-xs" style={{ color: 'rgba(255,255,255,0.55)' }}>
+                    Headcount
+                  </Text>
+                </View>
+                <View className="flex-row items-center gap-1.5">
+                  <AlertCircle size={13} color="rgba(255,255,255,0.55)" />
+                  <Text className="text-xs" style={{ color: 'rgba(255,255,255,0.55)' }}>
+                    Casualties
+                  </Text>
+                </View>
+                <View className="flex-row items-center gap-1.5">
+                  <MapPin size={13} color="rgba(255,255,255,0.55)" />
+                  <Text className="text-xs" style={{ color: 'rgba(255,255,255,0.55)' }}>
+                    Damage
+                  </Text>
+                </View>
+              </View>
+            </View>
+          </TouchableOpacity>
+        </View>
+
         {/* Active Events */}
-        <View className="px-4 pt-5">
+        <View className="px-4">
           <View className="mb-3 flex-row items-center justify-between">
-            <Text className="text-base font-bold text-gray-600 dark:text-gray-400">
+            <Text className="text-3xl font-bold text-gray-600 dark:text-gray-400">
               Active Events
             </Text>
             {isFetching && <ActivityIndicator size="small" color="#7f1616" />}

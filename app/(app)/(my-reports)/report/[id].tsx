@@ -1,4 +1,4 @@
-import { ReportFormFields } from '@/components/reports';
+import { ReportForm } from '@/components/reports';
 import { Button } from '@/components/ui';
 import { useReport, useUpdateReport } from '@/hooks';
 import { reportSchema, type ReportFormData } from '@/lib';
@@ -34,7 +34,6 @@ export default function EditReportScreen() {
           event_id: report.event_id,
           cluster_id: report.cluster_id,
           unit_id: report.unit_id ?? undefined,
-          location_id: report.location_id ?? undefined,
           faculty_members: report.faculty_members,
           admin_members: report.admin_members,
           reps_members: report.reps_members,
@@ -47,15 +46,18 @@ export default function EditReportScreen() {
           health_workers: report.health_workers,
           non_academic_staff: report.non_academic_staff,
           guests: report.guests,
-          missing_count: report.missing_count,
-          casualties_count: report.casualties_count,
-          damage_condition_id: report.damages[0]?.damage_condition_id ?? undefined,
-          casualties: report.casualties.map((c) => ({
+          damage_condition_id: report.damage_condition_id ?? undefined,
+          report_casualties: report.casualties.map((c) => ({
             condition_id: c.condition_id,
-            names: c.names ?? undefined,
+            name: c.name,
+            age: c.age ?? 0,
+            sex: (c.sex as 'male' | 'female' | 'unknown') ?? 'unknown',
           })),
-          missing_persons: report.missing_persons.map((mp) => ({ name: mp.name })),
-          reporter_type: report.reporter_type,
+          report_missing_persons: report.missing_persons.map((mp) => ({
+            name: mp.name,
+            age: mp.age ?? 0,
+            sex: (mp.sex as 'male' | 'female' | 'unknown') ?? 'unknown',
+          })),
         }
       : undefined,
   });
@@ -109,7 +111,6 @@ export default function EditReportScreen() {
                 {report.cluster.name}
               </Text>
             </View>
-            {/* TODO: might change this one to be editable not read-only */}
             {report.unit && (
               <View className="mt-2 flex-row justify-between">
                 <Text className="text-sm text-gray-500 dark:text-gray-400">Unit</Text>
@@ -118,18 +119,18 @@ export default function EditReportScreen() {
                 </Text>
               </View>
             )}
-            {report.location && (
+            {report.location_name && (
               <View className="mt-2 flex-row justify-between">
                 <Text className="text-sm text-gray-500 dark:text-gray-400">Location</Text>
                 <Text className="text-sm font-medium text-gray-900 dark:text-white">
-                  {report.location.name}
+                  {report.location_name}
                 </Text>
               </View>
             )}
           </View>
 
           <View className="gap-4">
-            <ReportFormFields control={control} errors={errors} />
+            <ReportForm control={control} errors={errors} />
           </View>
 
           <View className="mt-6 flex-row gap-3">

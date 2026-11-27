@@ -16,7 +16,7 @@ interface ButtonProps {
 const baseStyles = 'flex-row items-center justify-center gap-2 rounded-xl';
 
 const variantStyles = {
-  primary: 'bg-brand-600 active:bg-brand-600 shadow-md',
+  primary: 'bg-brand-500 active:bg-brand-600 shadow-md',
   secondary: 'bg-gray-200 active:bg-gray-300 dark:bg-gray-700 dark:active:bg-gray-600',
   outline:
     'bg-white border border-gray-300 active:bg-gray-50 dark:bg-gray-900 dark:border-gray-700 dark:active:bg-gray-800',

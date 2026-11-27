@@ -47,13 +47,19 @@ export default function RootLayout() {
   return (
     <SafeAreaProvider>
       <QueryClientProvider client={queryClient}>
-        <Stack screenOptions={{ headerShown: false }} />
+        <Stack
+          screenOptions={{
+            headerShown: false,
+            animation: 'slide_from_right',
+          }}
+        />
         <StatusBar style="auto" />
       </QueryClientProvider>
     </SafeAreaProvider>
   );
 }
 
+// TODO: use the hook one here not a separate function
 async function fetchAndSetProfile(authId: string, setUser: (u: UserProfile) => void) {
   const { data: profile } = await supabase
     .from('users')
